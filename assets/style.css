@@ -575,3 +575,94 @@ main.stufe-gesperrt { display: none; }
 .code-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin-bottom: 0.8rem; }
 .fortschritts-code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.08em; }
 .code-form input.lang { width: 12em; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ==== Arbeitsblatt-Druck (druckblatt.py) ==== */
+.db-nur-druck { display: none; }
+@page { size: A4; margin: 12mm 12mm; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .druckblatt { zoom: var(--druck-zoom, 1); }
+
+body { background: #fff !important; }
+.kopf, .fuss, nav, .knopfreihe, .nicht-drucken, .weiter, .legende, .uebung-kopf,
+.druckblatt > h1, .druckblatt > p.nur-druck { display: none !important; }
+main { padding: 0 !important; margin: 0 !important; }
+.druckblatt { width: calc(186mm / var(--druck-zoom, 1)) !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
+  font-size: 10.5pt; line-height: 1.38; color: #1d1d1b; }
+.druckblatt .db-nur-druck { display: block !important; }
+.druckblatt .db-kopf { display: grid !important; grid-template-columns: 17mm 1fr 60mm; gap: 4mm; align-items: center;
+  padding: 3mm 4mm; margin: 0 0 3.5mm; border-radius: 4mm; background: color-mix(in srgb, var(--farbe) 14%, #fff);
+  border: 0.5mm solid var(--farbe); position: relative; overflow: hidden; }
+.druckblatt .db-symbol { width: 17mm; height: 17mm; background: #fff; border-radius: 3mm; display: grid; place-items: center; border: 0.3mm solid var(--farbe); }
+.druckblatt .db-symbol svg { width: 14mm !important; height: 14mm !important; max-width: none !important; margin: 0 !important; }
+.druckblatt .db-reihe { display: block; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--farbe); }
+.druckblatt .db-h { display: block; font-family: var(--schrift-titel, inherit); font-weight: 800; font-size: 16pt; line-height: 1.15; margin-top: 1mm; }
+.druckblatt .db-name { font-size: 9pt; display: grid; gap: 3mm; }
+.druckblatt .db-name span { display: flex; align-items: end; gap: 1.5mm; white-space: nowrap; }
+.druckblatt .db-name i { flex: 1; border-bottom: 0.3mm solid #555; height: 4mm; }
+.druckblatt .db-name i.kurz { flex: 0 0 15mm; }
+.druckblatt .db-wissen { display: grid !important; gap: 3mm; margin: 0 0 3mm; }
+.druckblatt .db-wissen.mit-begriffe { grid-template-columns: 1fr 50mm; }
+.druckblatt .db-merke, .druckblatt .db-begriffe { border: 0.35mm solid #bbb; border-radius: 3mm; padding: 2.5mm 3.5mm; font-size: 9.5pt; line-height: 1.35; }
+.druckblatt .db-merke { background: #fff8d9; border-color: #e3c75a; }
+.druckblatt .db-merke > strong, .druckblatt .db-begriffe > strong { display: block; font-family: var(--schrift-hand, inherit); font-size: 12pt; color: var(--farbe); margin-bottom: 1mm; }
+.druckblatt .db-merke p { margin: 0 0 1.2mm; }
+.druckblatt .db-merke p:last-child { margin-bottom: 0; }
+.druckblatt .db-merke ul, .druckblatt .db-merke ol { margin: 0; padding-left: 4.5mm; }
+.druckblatt .db-begriffe ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.2mm; }
+.druckblatt .db-begriffe li { background: color-mix(in srgb, var(--farbe) 12%, #fff); border-radius: 2mm; padding: .3mm 1.8mm; font-size: 8.5pt; margin: 0; }
+.druckblatt .db-auftrag { font-size: 9pt; font-style: italic; color: #555; margin: 0 0 2.5mm; }
+.druckblatt .aufgaben { margin: 0 !important; }
+.druckblatt .aufgaben > li { break-inside: avoid; box-shadow: none !important; transform: none !important; border: 0.3mm solid #aaa !important;
+  border-radius: 3mm !important; padding: 2mm 3.5mm 1mm 11mm !important; margin: 0 0 2.2mm !important; background: #fff !important; }
+.druckblatt .aufgaben > li::before { left: 2.5mm !important; top: 2mm !important; width: 6mm !important; height: 6mm !important; font-size: 9pt !important; line-height: 6mm !important; }
+.druckblatt .aufgaben > li p { margin: 0 !important; }
+.druckblatt .afb { font-size: 7pt; padding: 0 1.2mm; }
+.druckblatt .schreibzeilen { display: block !important; height: calc(var(--zeilen-druck, var(--zeilen, 4)) * var(--db-zeile, 7.5mm)) !important; margin: .5mm 0 1mm !important;
+  background-image: linear-gradient(#c8c8c8 0.25mm, transparent 0.25mm) !important; background-size: 100% var(--db-zeile, 7.5mm) !important; background-position: 0 calc(var(--db-zeile, 7.5mm) - 0.3mm) !important; }
+.druckblatt .aufgaben svg { max-height: calc(var(--db-noten, 1) * 34mm); width: auto; max-width: 100%; }
+.druckblatt .notenbeispiel { margin: 1mm 0 !important; padding: 1mm 2mm !important; box-shadow: none !important; }
+.druckblatt .aufgabe-noten { margin: 0 !important; }
+}
+
+html.druck-messen body { background: #fff !important; }
+html.druck-messen .kopf, html.druck-messen .fuss, html.druck-messen nav, html.druck-messen .knopfreihe, html.druck-messen .nicht-drucken, html.druck-messen .weiter, html.druck-messen .legende, html.druck-messen .uebung-kopf,
+html.druck-messen .druckblatt > h1, html.druck-messen .druckblatt > p.nur-druck { display: none !important; }
+html.druck-messen main { padding: 0 !important; margin: 0 !important; }
+html.druck-messen .druckblatt { width: calc(186mm / var(--druck-zoom, 1)) !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
+  font-size: 10.5pt; line-height: 1.38; color: #1d1d1b; }
+html.druck-messen .druckblatt .db-nur-druck { display: block !important; }
+html.druck-messen .druckblatt .db-kopf { display: grid !important; grid-template-columns: 17mm 1fr 60mm; gap: 4mm; align-items: center;
+  padding: 3mm 4mm; margin: 0 0 3.5mm; border-radius: 4mm; background: color-mix(in srgb, var(--farbe) 14%, #fff);
+  border: 0.5mm solid var(--farbe); position: relative; overflow: hidden; }
+html.druck-messen .druckblatt .db-symbol { width: 17mm; height: 17mm; background: #fff; border-radius: 3mm; display: grid; place-items: center; border: 0.3mm solid var(--farbe); }
+html.druck-messen .druckblatt .db-symbol svg { width: 14mm !important; height: 14mm !important; max-width: none !important; margin: 0 !important; }
+html.druck-messen .druckblatt .db-reihe { display: block; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--farbe); }
+html.druck-messen .druckblatt .db-h { display: block; font-family: var(--schrift-titel, inherit); font-weight: 800; font-size: 16pt; line-height: 1.15; margin-top: 1mm; }
+html.druck-messen .druckblatt .db-name { font-size: 9pt; display: grid; gap: 3mm; }
+html.druck-messen .druckblatt .db-name span { display: flex; align-items: end; gap: 1.5mm; white-space: nowrap; }
+html.druck-messen .druckblatt .db-name i { flex: 1; border-bottom: 0.3mm solid #555; height: 4mm; }
+html.druck-messen .druckblatt .db-name i.kurz { flex: 0 0 15mm; }
+html.druck-messen .druckblatt .db-wissen { display: grid !important; gap: 3mm; margin: 0 0 3mm; }
+html.druck-messen .druckblatt .db-wissen.mit-begriffe { grid-template-columns: 1fr 50mm; }
+html.druck-messen .druckblatt .db-merke, html.druck-messen .druckblatt .db-begriffe { border: 0.35mm solid #bbb; border-radius: 3mm; padding: 2.5mm 3.5mm; font-size: 9.5pt; line-height: 1.35; }
+html.druck-messen .druckblatt .db-merke { background: #fff8d9; border-color: #e3c75a; }
+html.druck-messen .druckblatt .db-merke > strong, html.druck-messen .druckblatt .db-begriffe > strong { display: block; font-family: var(--schrift-hand, inherit); font-size: 12pt; color: var(--farbe); margin-bottom: 1mm; }
+html.druck-messen .druckblatt .db-merke p { margin: 0 0 1.2mm; }
+html.druck-messen .druckblatt .db-merke p:last-child { margin-bottom: 0; }
+html.druck-messen .druckblatt .db-merke ul, html.druck-messen .druckblatt .db-merke ol { margin: 0; padding-left: 4.5mm; }
+html.druck-messen .druckblatt .db-begriffe ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.2mm; }
+html.druck-messen .druckblatt .db-begriffe li { background: color-mix(in srgb, var(--farbe) 12%, #fff); border-radius: 2mm; padding: .3mm 1.8mm; font-size: 8.5pt; margin: 0; }
+html.druck-messen .druckblatt .db-auftrag { font-size: 9pt; font-style: italic; color: #555; margin: 0 0 2.5mm; }
+html.druck-messen .druckblatt .aufgaben { margin: 0 !important; }
+html.druck-messen .druckblatt .aufgaben > li { break-inside: avoid; box-shadow: none !important; transform: none !important; border: 0.3mm solid #aaa !important;
+  border-radius: 3mm !important; padding: 2mm 3.5mm 1mm 11mm !important; margin: 0 0 2.2mm !important; background: #fff !important; }
+html.druck-messen .druckblatt .aufgaben > li::before { left: 2.5mm !important; top: 2mm !important; width: 6mm !important; height: 6mm !important; font-size: 9pt !important; line-height: 6mm !important; }
+html.druck-messen .druckblatt .aufgaben > li p { margin: 0 !important; }
+html.druck-messen .druckblatt .afb { font-size: 7pt; padding: 0 1.2mm; }
+html.druck-messen .druckblatt .schreibzeilen { display: block !important; height: calc(var(--zeilen-druck, var(--zeilen, 4)) * var(--db-zeile, 7.5mm)) !important; margin: .5mm 0 1mm !important;
+  background-image: linear-gradient(#c8c8c8 0.25mm, transparent 0.25mm) !important; background-size: 100% var(--db-zeile, 7.5mm) !important; background-position: 0 calc(var(--db-zeile, 7.5mm) - 0.3mm) !important; }
+html.druck-messen .druckblatt .aufgaben svg { max-height: calc(var(--db-noten, 1) * 34mm); width: auto; max-width: 100%; }
+html.druck-messen .druckblatt .notenbeispiel { margin: 1mm 0 !important; padding: 1mm 2mm !important; box-shadow: none !important; }
+html.druck-messen .druckblatt .aufgabe-noten { margin: 0 !important; }
+/* ==== Ende Arbeitsblatt-Druck ==== */

@@ -18,12 +18,20 @@
   </header>
   <main id="inhalt">
 
-<article class="spalte lerntext">
+<article class="spalte lerntext druckblatt"><!--druckblatt-->
+<header class="db-kopf db-nur-druck">
+  <div class="db-symbol"><svg class="ill symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="d" transform="translate(18 46) scale(8)" d="M0.388 0.5C1.048 0.5 1.18 -0.036 1.18 -0.168C1.18 -0.372 1.016 -0.5 0.784 -0.5C0.188 -0.5 0 -0.04 0 0.168C0 0.38 0.168 0.5 0.388 0.5ZM0.692 0.184C0.512 0.304 0.388 0.348 0.3 0.348C0.216 0.348 0.168 0.304 0.14 0.256C0.128 0.232 0.116 0.204 0.116 0.176C0.116 0.088 0.204 -0.02 0.48 -0.18C0.68 -0.296 0.804 -0.336 0.884 -0.336C0.96 -0.336 1.004 -0.3 1.032 -0.252C1.044 -0.228 1.056 -0.204 1.056 -0.176C1.056 -0.096 0.972 0 0.692 0.184Z"/><line class="s" x1="27.0" y1="44.6" x2="27.0" y2="18.0" stroke-width="1.2"/><path class="d" transform="translate(34 46) scale(8)" d="M0.4 0C0.4 -0.112 0.312 -0.2 0.2 -0.2C0.088 -0.2 0 -0.112 0 0C0 0.112 0.088 0.2 0.2 0.2C0.312 0.2 0.4 0.112 0.4 0Z"/></svg></div>
+  <div class="db-titel"><span class="db-reihe">Musik Klasse 7 · Notenlehre · Arbeitsblatt</span>
+  <span class="db-h">Punktierte Noten, Haltebögen und Triolen</span></div>
+  <div class="db-name"><span>Name: <i></i></span><span>Klasse: <i class="kurz"></i> Datum: <i class="kurz"></i></span></div>
+</header>
+<section class="db-wissen db-nur-druck mit-begriffe"><div class="db-merke"><strong>Das Wichtigste</strong><p>Ein Punkt verlängert eine Note oder Pause um die Hälfte ihres Wertes: Eine punktierte Halbe dauert drei Viertel. Ein Haltebogen verbindet zwei gleiche Töne, ihre Dauern werden addiert; so kann ein Ton auch über den Taktstrich klingen. Eine Triole besteht aus drei Noten, die zusammen so lang sind wie zwei Noten desselben Wertes.</p></div><div class="db-begriffe"><strong>Fachbegriffe</strong><ul><li>Punkt</li><li>Haltebogen</li><li>Triole</li></ul></div></section>
+<p class="db-auftrag db-nur-druck">Bearbeite die Aufgaben. Nutze das Kapitel und den Kasten „Das Wichtigste“.</p>
   <div class="uebung-kopf"><svg class="ill symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="d" transform="translate(18 46) scale(8)" d="M0.388 0.5C1.048 0.5 1.18 -0.036 1.18 -0.168C1.18 -0.372 1.016 -0.5 0.784 -0.5C0.188 -0.5 0 -0.04 0 0.168C0 0.38 0.168 0.5 0.388 0.5ZM0.692 0.184C0.512 0.304 0.388 0.348 0.3 0.348C0.216 0.348 0.168 0.304 0.14 0.256C0.128 0.232 0.116 0.204 0.116 0.176C0.116 0.088 0.204 -0.02 0.48 -0.18C0.68 -0.296 0.804 -0.336 0.884 -0.336C0.96 -0.336 1.004 -0.3 1.032 -0.252C1.044 -0.228 1.056 -0.204 1.056 -0.176C1.056 -0.096 0.972 0 0.692 0.184Z"/><line class="s" x1="27.0" y1="44.6" x2="27.0" y2="18.0" stroke-width="1.2"/><path class="d" transform="translate(34 46) scale(8)" d="M0.4 0C0.4 -0.112 0.312 -0.2 0.2 -0.2C0.088 -0.2 0 -0.112 0 0C0 0.112 0.088 0.2 0.2 0.2C0.312 0.2 0.4 0.112 0.4 0Z"/></svg><h1>Aufgaben: Punktierte Noten, Haltebögen und Triolen</h1></div>
   <p class="legende">Grundlage ist <a href="../kapitel/03-punktierung-triolen.html">Kapitel 3: Punktierte Noten, Haltebögen und Triolen</a>.
   AFB I = wiedergeben, AFB II = anwenden und erklären, AFB III = beurteilen und gestalten.</p>
   <div class="knopfreihe nicht-drucken">
-    <button class="knopf leise" type="button" onclick="window.print()">Als Arbeitsblatt drucken</button>
+    <button class="knopf leise" type="button" onclick="window.druckblattDrucken ? druckblattDrucken() : window.print()">Als Arbeitsblatt drucken</button>
   </div>
   <p class="nur-druck">Name: ______________________________ &nbsp; Datum: ______________</p>
   <ol class="aufgaben">
@@ -40,5 +48,6 @@
       <p>Musik Klasse 7: Notenlehre. Keine Anmeldung, keine Datenübertragung. Welche Übungen du gelöst hast, merkt sich nur dein Browser auf diesem Gerät.</p>
     </div>
   </footer>
+<script src="../assets/druckblatt.js" defer></script>
 </body>
 </html>

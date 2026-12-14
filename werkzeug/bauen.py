@@ -230,3 +230,8 @@ seite("index.html", "Notenlehre", f"""
 """, beschreibung="Notenlehre für Musik Klasse 7: Notenwerte, Pausen, Punktierung und Triolen, Violin- und Bassschlüssel, Vorzeichen und Dynamik.",
      skripte=JS_NOTEN)
 print("fertig:", len(FREI), "Kapitel freigeschaltet")
+
+
+# Arbeitsblätter: Druckfassung auf einer A4-Seite
+import druckblatt
+druckblatt.alle()
